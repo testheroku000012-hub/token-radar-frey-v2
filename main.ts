@@ -490,8 +490,11 @@ function run(): void {
     join(outDir, "dossier.json"),
     buildDossier(outDir, { text_max_bytes: DOSSIER_TEXT_LIMIT }),
   );
+  // Count the watchlist slugs actually on the board instead of printing
+  // the list length twice: the old line could never report a mismatch.
+  const onBoard = ordered.filter((v) => v.watchlisted).length;
   process.stdout.write(
-    `token radar: ${rows.length} rows, watchlist ${snap.watchlist.length}/${snap.watchlist.length}, top implied $${rows[0]!.implied_value_usd.toLocaleString("en-US")}\n`,
+    `token radar: ${rows.length} rows, watchlist ${onBoard}/${snap.watchlist.length}, top implied $${rows[0]!.implied_value_usd.toLocaleString("en-US")}\n`,
   );
 }
 
